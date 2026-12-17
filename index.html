@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CNH no Prazo — a prorrogação acabou: posso dirigir até quando?</title>
+<meta name="description" content="Informe a validade impressa, a categoria, a idade e se exerce atividade remunerada: o CNH no Prazo diz até quando você pode dirigir, quais exames a renovação exige, o roteiro do Detran da sua UF, a faixa de custo e o alerta de taxa falsa. Grátis, offline, sem cadastro, tudo no seu aparelho.">
+<meta name="theme-color" content="#0b5d3b">
+<!--
+  CSP via meta (GitHub Pages não permite header). Sem a diretiva de
+  framing: ela só vale por header e o navegador emite mensagem no
+  console (baseline A39). A proteção contra framing é o frame-buster
+  em JS (frame-buster.js), registrado no THREAT-MODEL.
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+<header class="placa-topo">
+  <div class="placa-interna">
+    <p class="placa-kicker">Placa de saída · renovação da CNH</p>
+    <h1>CNH no Prazo</h1>
+    <p class="placa-sub">A prorrogação acabou em 09/12/2026 e a tolerância vai só até <strong>08/01/2027</strong>. Descubra até quando você pode dirigir e o que a renovação exige de você.</p>
+    <nav aria-label="Navegação principal">
+      <a href="#consultar">Consultar</a>
+      <a href="#salvos">Salvos</a>
+      <a href="#fontes">Fontes</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="consultar" aria-labelledby="titulo-consultar">
+    <h2 id="titulo-consultar" class="titulo-secao"><span class="km">km 0</span> Sua carteira, sem rodeio</h2>
+    <form id="form-consulta" novalidate>
+      <div class="campo">
+        <label for="vencimento">Validade impressa na CNH</label>
+        <input id="vencimento" name="vencimento" type="date" required autocomplete="off">
+        <p class="ajuda">É a data escrita no documento (ou no aplicativo CNH do Brasil), mesmo se ela já passou.</p>
+      </div>
+      <div class="campo-duplo">
+        <div class="campo">
+          <label for="categoria">Categoria</label>
+          <select id="categoria" name="categoria" required>
+            <option value="">Escolha…</option>
+            <option value="ACC">ACC (ciclomotor)</option>
+            <option value="A">A (moto)</option>
+            <option value="B">B (carro)</option>
+            <option value="AB">AB (moto e carro)</option>
+            <option value="C">C (caminhão)</option>
+            <option value="D">D (ônibus/van)</option>
+            <option value="E">E (carreta)</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="idade">Sua idade (anos)</label>
+          <input id="idade" name="idade" type="number" min="18" max="110" step="1" inputmode="numeric" required autocomplete="off">
+        </div>
+      </div>
+      <div class="campo">
+        <label for="uf">Estado (UF) da sua CNH</label>
+        <select id="uf" name="uf" required></select>
+      </div>
+      <fieldset class="campo-opcoes">
+        <legend>Marque o que vale para você</legend>
+        <label class="opcao"><input type="checkbox" id="remunerada" name="remunerada"> Exerço atividade remunerada ao veículo (aplicativo, táxi, entrega, transporte…)</label>
+        <label class="opcao"><input type="checkbox" id="bom-condutor" name="bomCondutor"> Tenho o selo de Bom Condutor (RNPC)</label>
+        <label class="opcao"><input type="checkbox" id="suspenso" name="suspenso"> Meu direito de dirigir está suspenso ou cassado</label>
+      </fieldset>
+      <p id="erro-form" class="erro" role="alert" hidden></p>
+      <button type="submit" class="botao-pista">Ver até quando posso dirigir</button>
+      <button type="button" id="botao-exemplo" class="botao-secundario">Ver um exemplo preenchido</button>
+    </form>
+    <div id="resultado" aria-live="polite"></div>
+  </section>
+
+  <section id="salvos" aria-labelledby="titulo-salvos">
+    <h2 id="titulo-salvos" class="titulo-secao"><span class="km">km 1</span> Consultas salvas neste aparelho</h2>
+    <p class="ajuda">Salvas só aqui, no seu navegador. Nada é enviado para servidor nenhum.</p>
+    <div id="lista-salvos"></div>
+    <div class="acoes-salvos">
+      <button type="button" id="exportar" class="botao-secundario">Exportar salvos (.json)</button>
+      <label class="botao-secundario rotulo-arquivo" for="importar">Importar salvos</label>
+      <input type="file" id="importar" accept="application/json,.json" class="oculto">
+    </div>
+    <p id="erro-salvos" class="erro" role="alert" hidden></p>
+  </section>
+
+  <section id="fontes" aria-labelledby="titulo-fontes">
+    <h2 id="titulo-fontes" class="titulo-secao"><span class="km">km 2</span> De onde vem cada regra</h2>
+    <ul class="fontes">
+      <li><strong>Prorrogação e tolerância:</strong> Deliberação Contran nº 279/2026, confirmada pela Resolução Contran nº 1.033/2026 — vencimentos entre 05/06/2026 e 08/12/2026 valeram até 09/12/2026, com tolerância para dirigir até 08/01/2027 (conferido em 09/12/2026).</li>
+      <li><strong>Exame médico obrigatório:</strong> Lei nº 15.428/2026 — mesmo na renovação simplificada do Bom Condutor (RNPC), o exame de aptidão física e mental continua exigido (conferido em 09/12/2026).</li>
+      <li><strong>Infração por vencida:</strong> CTB, art. 162, V — dirigir com a CNH vencida há mais de 30 dias é gravíssima: R$ 293,47, 7 pontos e retenção do veículo (conferido em 15/12/2026).</li>
+      <li><strong>Psicológica e toxicológico:</strong> CTB, art. 147, § 3º (atividade remunerada) e art. 148-A (categorias C, D e E) (conferido em 15/12/2026).</li>
+      <li><strong>Validade por idade:</strong> CTB, art. 147, § 2º — até 10 anos abaixo dos 50, até 5 dos 50 aos 69, até 3 a partir dos 70; o médico pode reduzir (conferido em 15/12/2026).</li>
+      <li><strong>Curso de atualização:</strong> Resolução Contran nº 789/2020 e prática dos Detrans para CNH vencida há mais de 5 anos (conferido em 15/12/2026).</li>
+    </ul>
+    <p class="aviso-educativo">Ferramenta educativa e gratuita, sem vínculo com Detran, Contran ou Senatran. Ela não renova documento nenhum e não substitui o Detran da sua UF: antes de pagar qualquer guia, confirme valores e exigências no canal oficial. Regras conferidas em 17/12/2026.</p>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>CNH no Prazo — feito para você não perder o prazo nem cair em taxa falsa. Tudo o que você digita fica no seu aparelho.</p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="erro">O CNH no Prazo precisa de JavaScript para funcionar — toda a consulta é local, no seu aparelho.</p></noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

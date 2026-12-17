@@ -1,0 +1,13 @@
+# Changelog
+
+## 1.0.0 — 2026-12-17
+
+Nascimento completo (lote GitHub 17/12/2026, aprovado em 15/12/2026):
+
+- Veredito "pode dirigir até quando" com a prorrogação da Deliberação Contran 279/2026 (tolerância até 08/01/2027) e a regra geral dos 30 dias do CTB art. 162, V.
+- Exames por perfil: médico obrigatório mesmo Bom Condutor (Lei 15.428/2026), psicológica para remunerada, toxicológico C/D/E, curso de atualização para vencida há mais de 5 anos — fonte e data em cada regra.
+- Roteiro do Detran por UF, faixa de custo estimada e alerta de taxa falsa.
+- Identidade própria: placa verde de sinalização, asfalto grafite quente, faixa amarela e linha do tempo vertical da janela.
+- PWA offline, tudo local; consultas salvas no aparelho com export/import.
+- Piso de nascimento: coverage com threshold, mutação agendada com break, axe, regressão visual 3 viewports, performance budget, frescor de dados, zero innerHTML, gate visual completo e auditoria AUD-01–09.
+- Ressalva honesta: canário A49 ainda não plantado (ver README/THREAT-MODEL); `canary-trava` reprova até plantar.
