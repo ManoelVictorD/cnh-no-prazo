@@ -52,6 +52,7 @@ try {
         console.log(`${viewport.nome}: ${(ratio * 100).toFixed(3)}% de pixels diferentes (tolerância ${MAX_DIFF_RATIO * 100}%)`);
         if (ratio > MAX_DIFF_RATIO) {
           writeFileSync(`tests/visual/diff-${viewport.nome}.png`, PNG.sync.write(diff));
+          writeFileSync(`tests/visual/atual-${viewport.nome}.png`, shot);
           falhas.push(`${viewport.nome}: regressão visual de ${(ratio * 100).toFixed(2)}% — diff em tests/visual/diff-${viewport.nome}.png`);
         }
       }
