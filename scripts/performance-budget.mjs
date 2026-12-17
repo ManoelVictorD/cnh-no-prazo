@@ -7,7 +7,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { abrirNavegador, URL_EXEMPLO } from './navegador.mjs';
+import { abrirNavegador, fixarDataDeTeste, URL_EXEMPLO } from './navegador.mjs';
 
 const ORCAMENTO = {
   jsCssGzipKb: 15,
@@ -34,6 +34,7 @@ const navegador = await abrirNavegador();
 try {
   const pagina = await navegador.newPage({ viewport: { width: 390, height: 844 } });
   const inicio = Date.now();
+  await fixarDataDeTeste(pagina);
   await pagina.goto(URL_EXEMPLO, { waitUntil: 'networkidle' });
   await pagina.waitForSelector('.placa-veredito');
   medido.carregamentoMs = Date.now() - inicio;

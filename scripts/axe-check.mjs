@@ -5,7 +5,7 @@
 
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { abrirNavegador, URL_BASE, URL_EXEMPLO } from './navegador.mjs';
+import { abrirNavegador, fixarDataDeTeste, URL_BASE, URL_EXEMPLO } from './navegador.mjs';
 
 const require = createRequire(import.meta.url);
 const fonteAxe = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
@@ -24,6 +24,7 @@ try {
       // afrouxar a CSP do app (que continua sem unsafe-inline).
       const contexto = await navegador.newContext({ viewport, bypassCSP: true });
       const pagina = await contexto.newPage();
+      await fixarDataDeTeste(pagina);
       await pagina.goto(url, { waitUntil: 'networkidle' });
       if (rotulo === 'resultado') await pagina.waitForSelector('.placa-veredito');
       await pagina.addScriptTag({ content: fonteAxe });

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 — 2026-12-17
+
+- Correções da auditoria quíntupla (passadas 3/4): parâmetro `?hoje=` removido — a data do veredito jurídico é sempre a real do aparelho (gates visuais fixam a data no navegador de teste); relatório copiável do suspenso não diz mais "pode dirigir até"; service worker com shell exato, network-first e cache v2 (sem shell velho); frescor das regras com workflow agendado diário (`frescor-dados.yml` + `npm run check:frescor`), mesmo sem push.
+
 ## 1.0.1 — 2026-12-17
 
 - Canário A49 plantado (README + THREAT-MODEL, URL nunca acessada); estado carregando com skeleton aria-busy; auditoria especializada AUD-01–09 re-verificada em `docs/AUDITORIA-ESPECIALIZADA.md`.

@@ -11,4 +11,4 @@ Tentativas de quebrar o veredito e a interface antes da publicação, com o resu
 7. **Data impossível** (31/02) e idade fracionada/fora da faixa: erro legível — testado.
 8. **Storage corrompido ou cheio**: lista vazia / erro legível, tela íntegra — testado.
 9. **Texto extremo e lista longa de salvos**: 20 casos com rótulo de 80 caracteres sem quebrar layout — testado (jsdom) + overflow reprova no gate visual.
-10. **Parâmetro de URL hostil** (`?hoje=<script>`): ignorado, só `exemplo=1` e data válida são aceitos — testado.
+10. **Parâmetro de URL hostil/forjado** (`?hoje=2026-01-01`): removido na auditoria 17/12 — a data do veredito é sempre a real do aparelho; só `exemplo=1` é aceito — testado.

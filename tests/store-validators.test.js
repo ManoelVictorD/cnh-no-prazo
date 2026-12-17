@@ -62,10 +62,11 @@ describe('validators', () => {
     expect(textoSeguro(42)).toBe('');
   });
 
-  it('parâmetros de URL só aceitam exemplo=1 e hoje válido', () => {
-    expect(lerParametros('?exemplo=1&hoje=2026-12-17')).toEqual({ exemplo: true, hoje: '2026-12-17' });
-    expect(lerParametros('?hoje=<script>')).toEqual({ exemplo: false, hoje: null });
-    expect(lerParametros(null)).toEqual({ exemplo: false, hoje: null });
+  it('regressão 17/12: ?hoje= não muda o veredito — parâmetro removido, só exemplo=1', () => {
+    expect(lerParametros('?exemplo=1&hoje=2026-01-01')).toEqual({ exemplo: true });
+    expect(lerParametros('?hoje=2026-01-01')).toEqual({ exemplo: false });
+    expect(lerParametros('?hoje=<script>')).toEqual({ exemplo: false });
+    expect(lerParametros(null)).toEqual({ exemplo: false });
   });
 });
 
@@ -133,15 +134,24 @@ describe('store — limites e substituição', () => {
 });
 
 describe('validators — âncoras e limites', () => {
-  it('hoje com prefixo/sufixo é rejeitado', () => {
-    expect(lerParametros('?hoje=x2026-12-17').hoje).toBeNull();
-    expect(lerParametros('?hoje=2026-12-17x').hoje).toBeNull();
+  it('exemplo só aceita o valor exato 1', () => {
     expect(lerParametros('?exemplo=2').exemplo).toBe(false);
+    expect(lerParametros('?exemplo=1').exemplo).toBe(true);
   });
 
   it('normalizarEntrada rejeita categoria/uf desconhecidas', () => {
     expect(normalizarEntrada({ ...entrada, categoria: 'Z' })).toBeNull();
     expect(normalizarEntrada({ ...entrada, uf: 'XX' })).toBeNull();
     expect(normalizarEntrada('texto')).toBeNull();
+  });
+});
+
+describe('regressão — auditoria quíntupla 17/12/2026 (passadas 3/4)', () => {
+  it('relatório do suspenso nunca diz "pode dirigir até"', () => {
+    const resultado = avaliar({ ...entrada, suspenso: true }, '2026-12-17');
+    expect(resultado.status).toBe('suspenso');
+    const texto = montarRelatorio({ ...entrada, suspenso: true }, resultado);
+    expect(texto).toContain('Você NÃO pode dirigir agora');
+    expect(texto).not.toContain('Pode dirigir até');
   });
 });

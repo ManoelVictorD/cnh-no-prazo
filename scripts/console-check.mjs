@@ -4,9 +4,9 @@
 // (log/info/warning/error), pageerror ou requisição própria falha.
 // Uso: node scripts/console-check.mjs [url]
 
-import { abrirNavegador, URL_BASE } from './navegador.mjs';
+import { abrirNavegador, fixarDataDeTeste, URL_BASE } from './navegador.mjs';
 
-const url = process.argv[2] ?? `${URL_BASE}?hoje=2026-12-17`;
+const url = process.argv[2] ?? URL_BASE;
 const mensagens = [];
 const navegador = await abrirNavegador();
 try {
@@ -18,6 +18,7 @@ try {
     if (res.status() >= 400) mensagens.push(`HTTP ${res.status()}: ${res.url()}`);
   });
 
+  await fixarDataDeTeste(pagina);
   await pagina.goto(url, { waitUntil: 'networkidle' });
   await pagina.click('#botao-exemplo');
   await pagina.waitForSelector('.placa-veredito');

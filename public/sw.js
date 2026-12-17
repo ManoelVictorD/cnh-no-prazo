@@ -12,7 +12,7 @@
 // próxima visita (skipWaiting + clients.claim) — o PWA instalado nunca
 // fica preso em build velho.
 
-const CACHE_NAME = 'cnh-no-prazo-v1';
+const CACHE_NAME = 'cnh-no-prazo-v2';
 // Só caminhos ESTÁVEIS entram no precache: o bundle JS/CSS tem hash no
 // nome e muda a cada build — ele é cacheado em runtime (ver o fetch
 // abaixo), nunca listado aqui. Listar um caminho que não existe no dist
@@ -40,35 +40,47 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// Caminho relativo ao scope do worker: comparação EXATA com o shell.
+// (Antes, './'.replace('./','') virava '' e endsWith('') era sempre
+// true — qualquer GET same-origin era tratado como shell e o
+// cache-first servia shell/regra velha por uma visita. Auditoria 17/12.)
+function caminhoRelativo(url) {
+  const base = new URL(self.registration.scope).pathname;
+  return url.pathname.startsWith(base) ? url.pathname.slice(base.length) : url.pathname.replace(/^\//, '');
+}
+function ehShell(url) {
+  const rel = caminhoRelativo(url);
+  return SHELL.some((p) => rel === p.replace('./', ''));
+}
+function ehAssetVersionado(url) {
+  return /^assets\/[^/]+\.(js|css|png|woff2?)$/.test(caminhoRelativo(url));
+}
 self.addEventListener('fetch', (event) => {
   const { request } = event;
-  // Só GET do mesmo origin entra no cache. POST, cross-origin e
-  // chrome-extension nunca passam por aqui.
-  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) {
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  const shell = ehShell(url);
+  const asset = ehAssetVersionado(url);
+  if (!shell && !asset) return; // resto: rede direta, nunca cache
+  if (asset) {
+    // Asset com hash no nome é imutável: cache-first.
+    event.respondWith(caches.match(request, { ignoreSearch: true }).then((cached) => cached ?? fetch(request).then((response) => {
+      if (response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+      }
+      return response;
+    })));
     return;
   }
-  event.respondWith(
-    caches.match(request, { ignoreSearch: true }).then((cached) => {
-      const network = fetch(request)
-        .then((response) => {
-          // Guarda no cache SÓ asset público versionado: o shell listado
-          // acima ou qualquer arquivo em ./assets/ (nome com hash de
-          // conteúdo, imutável). Nunca dado dinâmico — o app não tem API
-          // e o armazenamento local é o único lugar de dado do usuário.
-          const url = new URL(request.url);
-          const path = url.pathname;
-          const isShell = SHELL.some((p) => path.endsWith(p.replace('./', '')));
-          const isAsset = /\/assets\/[^/]+\.(js|css|png|woff2?)$/.test(path);
-          if (response.ok && (isShell || isAsset)) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => cached ?? Promise.reject(new Error('offline')));
-      // Offline-first para o shell; online-first implícito para o resto
-      // (se não há cache, a rede responde e nada é guardado).
-      return cached ?? network;
-    }),
-  );
+  // Shell: network-first — regra corrigida aparece na MESMA visita;
+  // o cache é só o reserva offline.
+  event.respondWith(fetch(request).then((response) => {
+    if (response.ok) {
+      const copy = response.clone();
+      caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+    }
+    return response;
+  }).catch(() => caches.match(request, { ignoreSearch: true }).then((cached) => cached ?? caches.match('./index.html'))));
 });

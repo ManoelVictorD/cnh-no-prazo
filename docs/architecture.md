@@ -17,4 +17,4 @@ scripts/            gate visual, console, axe, visual, performance, fuzz
 tests/              Vitest (unidade, estados, frescor, trava estática)
 ```
 
-Decisões: "hoje" é parâmetro injetável no núcleo (testável em qualquer data e exemplo determinístico via `?exemplo=1&hoje=`); nenhum `innerHTML`; dado salvo nunca entra no Cache Storage; frescor de regras com validade que faz o CI falhar quando vence.
+Decisões: "hoje" é parâmetro injetável no núcleo puro (testável em qualquer data), mas em produção é sempre a data real do aparelho — `?hoje=` foi removido na auditoria 17/12 e os gates fixam a data no navegador de teste; nenhum `innerHTML`; dado salvo nunca entra no Cache Storage; frescor de regras com workflow agendado diário que falha quando a validade vence, mesmo sem push.

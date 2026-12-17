@@ -19,8 +19,16 @@ export function montarRelatorio(entrada, resultado) {
   if (resultado.naProrrogacao) {
     linhas.push(`Prorrogação Contran 279/2026: vencimento efetivo ${formatarData(resultado.vencimentoEfetivo)}.`);
   }
+  // Suspenso NUNCA recebe "pode dirigir até" no texto que sai do app
+  // (auditoria 17/12): nem prorrogação nem tolerância liberam dirigir
+  // com o direito suspenso ou cassado.
+  const linhaLimite = resultado.status === 'suspenso'
+    ? 'Você NÃO pode dirigir agora: com o direito suspenso ou cassado, nem a prorrogação nem a tolerância liberam dirigir. Resolva a suspensão/cassação primeiro.'
+    : resultado.diasParaLimite >= 0
+      ? `Pode dirigir até: ${formatarData(resultado.podeDirigirAte)} (faltam ${resultado.diasParaLimite} dia(s)).`
+      : `O limite para dirigir passou em ${formatarData(resultado.podeDirigirAte)} (limite passou há ${-resultado.diasParaLimite} dia(s)) — dirigir agora é infração gravíssima.`;
   linhas.push(
-    `Pode dirigir até: ${formatarData(resultado.podeDirigirAte)} (${resultado.diasParaLimite >= 0 ? `faltam ${resultado.diasParaLimite} dia(s)` : `limite passou há ${-resultado.diasParaLimite} dia(s)`}).`,
+    linhaLimite,
     `Validade provável da nova CNH: até ${resultado.validadeNovaAnos} anos pela sua idade (o médico pode reduzir).`,
     '',
     'Exames e exigências:',

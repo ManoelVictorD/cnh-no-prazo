@@ -10,7 +10,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { PNG } from 'pngjs';
 import pixelmatch from 'pixelmatch';
-import { abrirNavegador, URL_EXEMPLO } from './navegador.mjs';
+import { abrirNavegador, fixarDataDeTeste, URL_EXEMPLO } from './navegador.mjs';
 
 const VIEWPORTS = [
   { nome: 'desktop', width: 1440, height: 900 },
@@ -31,6 +31,7 @@ const falhas = [];
 try {
   for (const viewport of VIEWPORTS) {
     const pagina = await navegador.newPage({ viewport, reducedMotion: 'reduce' });
+    await fixarDataDeTeste(pagina);
     await pagina.goto(URL_EXEMPLO, { waitUntil: 'networkidle' });
     await pagina.waitForSelector('.placa-veredito');
     await pagina.evaluate(() => document.querySelector('.placa-veredito').scrollIntoView());

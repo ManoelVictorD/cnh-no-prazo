@@ -30,13 +30,13 @@ export function normalizarEntrada(bruto) {
   return validarEntrada(entrada).length === 0 ? entrada : null;
 }
 
-// Parâmetros de URL aceitos (exemplo determinístico p/ demonstração e
-// regressão visual). Qualquer outro parâmetro é ignorado.
+// Parâmetros de URL aceitos: SÓ exemplo=1. A data de referência do
+// veredito jurídico é sempre a data real do aparelho — parâmetro
+// ?hoje= foi REMOVIDO (auditoria 17/12): link montado por terceiro
+// não pode forjar "pode dirigir" mudando a data em silêncio. Os gates
+// visuais fixam a data no navegador de teste (scripts/navegador.mjs),
+// nunca por URL em produção.
 export function lerParametros(busca) {
   const params = new URLSearchParams(typeof busca === 'string' ? busca : '');
-  const hoje = textoSeguro(params.get('hoje') ?? '', 20);
-  return {
-    exemplo: params.get('exemplo') === '1',
-    hoje: /^\d{4}-\d{2}-\d{2}$/.test(hoje) ? hoje : null,
-  };
+  return { exemplo: params.get('exemplo') === '1' };
 }

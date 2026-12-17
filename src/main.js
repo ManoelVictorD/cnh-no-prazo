@@ -13,7 +13,8 @@ const $ = (id) => document.getElementById(id);
 const params = lerParametros(window.location.search);
 
 function hojeISO() {
-  if (params.hoje) return params.hoje;
+  // Data real do aparelho, sempre: nenhum parâmetro de URL muda o
+  // veredito jurídico (auditoria 17/12).
   const agora = new Date();
   const local = new Date(agora.getTime() - agora.getTimezoneOffset() * 60000);
   return local.toISOString().slice(0, 10);

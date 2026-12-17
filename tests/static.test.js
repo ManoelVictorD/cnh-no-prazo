@@ -44,3 +44,28 @@ describe('trava estática do nascimento', () => {
     }
   });
 });
+
+describe('regressão — auditoria quíntupla 17/12/2026 (passadas 3/4)', () => {
+  it('service worker: isShell exato (sem endsWith vazio), shell network-first, cache v2', () => {
+    const sw = ler('public/sw.js');
+    expect(sw).not.toContain("endsWith(p.replace('./', ''))");
+    expect(sw).toContain("rel === p.replace('./', '')");
+    expect(sw).toContain('cnh-no-prazo-v2');
+    expect(sw).toContain('network-first');
+  });
+
+  it('frescor com workflow agendado real (não só no push)', () => {
+    const wf = ler('.github/workflows/frescor-dados.yml');
+    expect(wf).toContain('schedule:');
+    expect(wf).toContain('cron:');
+    expect(wf).toContain('npm run check:frescor');
+    expect(ler('package.json')).toContain('"check:frescor"');
+    expect(ler('.github/workflows/actions.lock')).toContain('frescor-dados.yml');
+  });
+
+  it('nenhum ?hoje= em produção (src) muda a data do veredito', () => {
+    for (const arquivo of ['src/main.js', 'src/ui.js', ...readdirSync('src/lib').map((f) => `src/lib/${f}`)]) {
+      expect(ler(arquivo), arquivo).not.toMatch(/params\.hoje|get\('hoje'\)/);
+    }
+  });
+});
