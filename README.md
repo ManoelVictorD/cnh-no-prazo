@@ -51,7 +51,7 @@ CSP restritiva via meta, zero `innerHTML` (DOM só com `createElement` + `textCo
 
 ### Canário (baseline A49)
 
-- **Canary token (A49) plantado em 17/12/2026:** https://canarytokens.com/tags/about/images/6jbkge8y1z4mt4pr0d52lixvt/payments.js —
+- **Canary token (A49) plantado em 17/12/2026:** https://6jbkge8y1z4mt4pr0d52lixvt.canarytokens.com/ —
   tripwire de detecção (web bug, memo conforme o repositório); se
   alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca
   acessada por nós; a trava `canary-trava` confere a presença aqui e

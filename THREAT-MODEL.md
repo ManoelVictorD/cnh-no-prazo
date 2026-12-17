@@ -43,7 +43,7 @@ Deploy do Pages só via workflow a partir da `main` protegida (status checks obr
 
 ### 2.11 Canário (A49)
 
-- **Canary token (A49) plantado em 17/12/2026:** https://canarytokens.com/tags/about/images/6jbkge8y1z4mt4pr0d52lixvt/payments.js —
+- **Canary token (A49) plantado em 17/12/2026:** https://6jbkge8y1z4mt4pr0d52lixvt.canarytokens.com/ —
   tripwire de detecção (web bug, memo conforme o repositório); se
   alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca
   acessada por nós; a trava `canary-trava` confere a presença aqui e
@@ -58,7 +58,7 @@ Deploy do Pages só via workflow a partir da `main` protegida (status checks obr
 - **A61 SLSA/proveniência:** sem release binária pública (site estático via Pages a partir do commit); SBOM como artefato do CI. Proveniência de release = N/A enquanto não houver release.
 - **A62 cloud/K8s/IoT/mobile/desktop:** N/A — só web estática; PWA instalável não cria superfície nativa.
 - **A63 humano:** pessoa sob pressão de prazo e de golpe de taxa — linguagem simples, nenhum pedido de senha/documento pelo app, contato em SECURITY.md e `security.txt`. Engenharia social contra o mantenedor no plano de incidentes.
-- **A64 detecção/resposta exercitada:** `docs/INCIDENT-RESPONSE.md`; uptime horário abre issue; canário A49 com trava (ressalva 2.11); correção de prazo/regra errada é o cenário exercitado número 1.
+- **A64 detecção/resposta exercitada:** `docs/INCIDENT-RESPONSE.md`; uptime horário abre issue; canário A49 plantado em 17/12/2026, com trava; correção de prazo/regra errada é o cenário exercitado número 1.
 
 ## 4. Verificação
 
