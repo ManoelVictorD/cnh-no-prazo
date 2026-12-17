@@ -3,6 +3,22 @@
    condutor e linha do tempo vertical da janela. Tokens versionados
    (docs/DESIGN.md); nenhum hex mágico fora de :root. */
 
+/* Fonte embutida (Liberation Sans, licença SIL OFL): render igual em
+   qualquer máquina — sem ela a regressão visual comparava a fonte do
+   runner com a fonte local e reprovava por antialiasing, não por layout. */
+@font-face {
+  font-family: "Liberation Sans";
+  src: url("./fonts/liberation-sans-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: block;
+}
+@font-face {
+  font-family: "Liberation Sans";
+  src: url("./fonts/liberation-sans-bold.woff2") format("woff2");
+  font-weight: 700 900;
+  font-display: block;
+}
+
 :root {
   --asfalto: #26221e;
   --asfalto-claro: #332d27;
@@ -20,8 +36,8 @@
   --ok-fundo: #e3f2e8;
   --borda: #d8cfbe;
   --foco: #8a5a00;
-  --fonte-titulo: "Arial Narrow", "Liberation Sans Narrow", Arial, sans-serif;
-  --fonte-corpo: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fonte-titulo: "Liberation Sans", Arial, sans-serif;
+  --fonte-corpo: "Liberation Sans", system-ui, Arial, sans-serif;
   --esp-1: 0.5rem;
   --esp-2: 1rem;
   --esp-3: 1.5rem;

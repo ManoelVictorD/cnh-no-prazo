@@ -17,7 +17,7 @@ Nenhuma cor da paleta Armadaine (`#0A1628`, `#00D4B8`, `#FFB020`) — trava em `
 | `--faixa-amarela` | `#f5b301` | faixa da pista, botão principal, destaques |
 | `--perigo` | `#b3261e` | veredito "não dirija", erros |
 | `--atencao-fundo` / `--ok-fundo` / `--perigo-fundo` | fundos de estado | alertas e estados |
-| `--fonte-titulo` | Arial Narrow (condensada, como placa) | títulos em caixa alta |
+| `--fonte-titulo` | Liberation Sans embutida (woff2, OFL), caixa alta | títulos de placa |
 | `--fonte-corpo` | system-ui | leitura |
 | `--esp-1..4`, `--raio`, `--largura` | escala de respiro | espaçamento consistente |
 
