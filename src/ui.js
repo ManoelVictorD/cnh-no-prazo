@@ -111,6 +111,17 @@ export function montarResultado(doc, entrada, resultado, callbacks = {}) {
   return raiz;
 }
 
+export function montarCarregando(doc, mensagem = 'Carregando…') {
+  const caixa = el(doc, 'div', 'estado-carregando');
+  caixa.dataset.estado = 'carregando';
+  caixa.setAttribute('aria-busy', 'true');
+  caixa.setAttribute('role', 'status');
+  const barra = el(doc, 'div', 'skeleton skeleton-placa');
+  barra.setAttribute('aria-hidden', 'true');
+  caixa.append(barra, el(doc, 'p', null, mensagem));
+  return caixa;
+}
+
 export function montarVazio(doc) {
   const caixa = el(doc, 'div', 'estado-vazio');
   caixa.dataset.estado = 'vazio';

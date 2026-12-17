@@ -34,7 +34,7 @@ Cada camada com ferramenta real e comando, ou N/A justificado por superfície in
 | Migração/dados | Chave de storage versionada (`cnh-no-prazo:casos:v1`); importação valida esquema e descarta campo estranho |
 | Backup/restore | Export/import JSON testado round-trip |
 | Caos/resiliência | Sem rede segue offline; storage indisponível degrada com mensagem, sem crash (testado) |
-| Observabilidade | Uptime horário com issue; canário A49 com trava (ressalva no THREAT-MODEL §2.11); sem PII em log |
+| Observabilidade | Uptime horário com issue; canário A49 plantado com trava (THREAT-MODEL §2.11); sem PII em log |
 | Aceitação/UAT | Critérios do MVP: veredito até quando, exames por perfil, janela, roteiro por UF, custo estimado, alerta de taxa falsa, fonte+data por regra |
 | Regressão | CI completo a cada push/PR; achado corrigido vira teste (A69) |
 | Smoke | Uptime 200 + bundle + CSP; console-check a cada push |

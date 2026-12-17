@@ -41,8 +41,13 @@ Gitleaks no histórico completo com `[extend] useDefault = true` e trava que rep
 ### 2.10 Site no ar diferente do código
 Deploy do Pages só via workflow a partir da `main` protegida (status checks obrigatórios, force-push e deleção bloqueados), uptime horário conferindo HTTP 200 + bundle + CSP e abrindo issue em falha, ZAP baseline semanal contra o site ao vivo.
 
-### 2.11 Canário A49 — ressalva honesta
-O canary token (web bug) **ainda não foi plantado**: a geração em canarytokens.org depende de aprovação de envio que não retornou na sessão de nascimento (17/12/2026). Nenhuma URL foi inventada nem acessada. O workflow `canary-trava` reprova de propósito até a URL real constar aqui e no README — ressalva registrada não aprova o item (A79); quando o cartão for aprovado, gerar o web bug, plantar a URL https nos dois arquivos sem acessá-la e empurrar o commit de correção.
+### 2.11 Canário (A49)
+
+- **Canary token (A49) plantado em 17/12/2026:** https://canarytokens.com/tags/about/images/6jbkge8y1z4mt4pr0d52lixvt/payments.js —
+  tripwire de detecção (web bug, memo conforme o repositório); se
+  alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca
+  acessada por nós; a trava `canary-trava` confere a presença aqui e
+  no README sem acessar a URL.
 
 ## 3. Cobertura por catálogo (A57–A64)
 

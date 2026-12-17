@@ -49,9 +49,13 @@ Gate completo de qualidade (o mesmo do CI): `npm run lint`, `npm run test:covera
 
 CSP restritiva via meta, zero `innerHTML` (DOM só com `createElement` + `textContent`), service worker que só cacheia o shell público, CI com Gitleaks, TruffleHog, CodeQL, Semgrep, Trivy, ZAP, Scorecard e actions fixadas por SHA. Vulnerabilidades: ver [SECURITY.md](SECURITY.md).
 
-### Ressalva do canário (baseline A49)
+### Canário (baseline A49)
 
-O canary token (web bug) **ainda não foi plantado** neste repositório: a geração em canarytokens.org depende de uma aprovação de envio que não retornou na sessão de nascimento (17/12/2026). Nenhuma URL foi inventada nem acessada. O workflow `canary-trava` reprova de propósito até a URL real ser plantada aqui e no [THREAT-MODEL.md](THREAT-MODEL.md) — a ressalva não aprova o item, só o declara honestamente.
+- **Canary token (A49) plantado em 17/12/2026:** https://canarytokens.com/tags/about/images/6jbkge8y1z4mt4pr0d52lixvt/payments.js —
+  tripwire de detecção (web bug, memo conforme o repositório); se
+  alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca
+  acessada por nós; a trava `canary-trava` confere a presença aqui e
+  no THREAT-MODEL sem acessar a URL.
 
 ## Licença
 

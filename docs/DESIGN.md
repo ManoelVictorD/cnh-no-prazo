@@ -35,4 +35,4 @@ Cor nunca é o único sinal: cada estado da placa traz rótulo textual ("Na tole
 
 ## Estados e responsivo
 
-Vazio (antes da consulta), erro (preenchimento), sucesso (veredito), salvo/abrir/apagar, toast de confirmação, foco visível (`:focus-visible`), `prefers-reduced-motion` respeitado e impressão limpa (só resultado e fontes). Breakpoint único em 640px empilha o par categoria/idade e os custos; a faixa lateral encolhe no mobile sem cobrir conteúdo. Gate: screenshots 1440×900, 768×1024 e 390×844 olhados no nascimento e travados por regressão visual (`tests/visual/`).
+Carregando (skeleton da placa com aria-busy no boot e na importação, sem salto de layout), vazio (antes da consulta), erro (preenchimento), sucesso (veredito), salvo/abrir/apagar, toast de confirmação, foco visível (`:focus-visible`), `prefers-reduced-motion` respeitado e impressão limpa (só resultado e fontes). Breakpoint único em 640px empilha o par categoria/idade e os custos; a faixa lateral encolhe no mobile sem cobrir conteúdo. Gate: screenshots 1440×900, 768×1024 e 390×844 olhados no nascimento e travados por regressão visual (`tests/visual/`).

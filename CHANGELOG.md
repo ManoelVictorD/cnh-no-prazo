@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — 2026-12-17
+
+- Canário A49 plantado (README + THREAT-MODEL, URL nunca acessada); estado carregando com skeleton aria-busy; auditoria especializada AUD-01–09 re-verificada em `docs/AUDITORIA-ESPECIALIZADA.md`.
+
 ## 1.0.0 — 2026-12-17
 
 Nascimento completo (lote GitHub 17/12/2026, aprovado em 15/12/2026):

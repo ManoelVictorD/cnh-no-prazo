@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi } from 'vitest';
-import { montarResultado, montarVazio, montarErro, montarSalvos } from '../src/ui.js';
+import { montarResultado, montarVazio, montarErro, montarSalvos, montarCarregando } from '../src/ui.js';
 import { avaliar } from '../src/lib/regras.js';
 
 const entrada = { vencimento: '2026-10-20', categoria: 'D', idade: 54, uf: 'MG', remunerada: true, bomCondutor: true, suspenso: false };
@@ -13,6 +13,15 @@ describe('estados da interface (A95)', () => {
     expect(node.querySelectorAll('.marco')).toHaveLength(4);
     expect(node.textContent).toContain('Avaliação psicológica');
     expect(node.textContent).toContain('Roteiro no Detran-MG');
+  });
+
+  it('carregando: skeleton com aria-busy e role status, sem salto', () => {
+    const node = montarCarregando(document, 'Carregando consultas importadas…');
+    expect(node.dataset.estado).toBe('carregando');
+    expect(node.getAttribute('aria-busy')).toBe('true');
+    expect(node.getAttribute('role')).toBe('status');
+    expect(node.querySelector('.skeleton-placa')).not.toBeNull();
+    expect(node.textContent).toContain('Carregando');
   });
 
   it('vazio e erro têm estado próprio e próxima ação', () => {

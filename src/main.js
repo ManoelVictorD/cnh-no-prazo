@@ -7,7 +7,7 @@ import { UFS } from './lib/dados.js';
 import { lerParametros } from './lib/validators.js';
 import { lerCasos, salvarCaso, apagarCaso, exportarCasos, importarCasos } from './lib/store.js';
 import { montarRelatorio } from './lib/relatorio.js';
-import { montarResultado, montarVazio, montarErro, montarSalvos } from './ui.js';
+import { montarResultado, montarVazio, montarErro, montarSalvos, montarCarregando } from './ui.js';
 
 const $ = (id) => document.getElementById(id);
 const params = lerParametros(window.location.search);
@@ -127,7 +127,8 @@ function iniciar() {
     selectUf.append(opcao);
   }
 
-  $('resultado').append(montarVazio(document));
+  $('resultado').replaceChildren(montarVazio(document));
+  $('resultado').setAttribute('aria-busy', 'false');
   renderizarSalvos();
 
   $('form-consulta').addEventListener('submit', (evento) => {
@@ -157,10 +158,15 @@ function iniciar() {
   $('importar').addEventListener('change', async (evento) => {
     const arquivo = evento.target.files?.[0];
     if (!arquivo) return;
+    const lista = $('lista-salvos');
+    lista.setAttribute('aria-busy', 'true');
+    lista.replaceChildren(montarCarregando(document, 'Carregando consultas importadas…'));
     const texto = await arquivo.text();
     const r = importarCasos(texto);
+    lista.setAttribute('aria-busy', 'false');
     if (!r.ok) {
       mostrarErroSalvos(r.erro);
+      renderizarSalvos();
       return;
     }
     mostrarErroSalvos('');

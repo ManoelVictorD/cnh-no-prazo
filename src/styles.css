@@ -146,7 +146,7 @@ main {
   letter-spacing: 0.08em;
 }
 
-form, .resultado, .estado-vazio, .estado-erro {
+form, .resultado, .estado-vazio, .estado-erro, .estado-carregando {
   background: var(--papel-cartao);
   border: 1px solid var(--borda);
   border-radius: var(--raio);
@@ -352,3 +352,11 @@ input[type="date"], input[type="number"], select {
   body::before, .placa-topo nav, #form-consulta, #salvos, .acoes-resultado, #toast { display: none; }
   main { border-radius: 0; }
 }
+
+/* Estado carregando (A95): skeleton com a altura da placa, sem salto
+   de layout; animação desligada com prefers-reduced-motion. */
+.estado-carregando { color: var(--tinta-suave); border-style: dashed; }
+.skeleton { border-radius: var(--raio); background: var(--borda); }
+.skeleton-placa { height: 7.5rem; margin-bottom: var(--esp-2); animation: skeleton-pulso 1.2s ease-in-out infinite alternate; }
+@keyframes skeleton-pulso { from { opacity: 0.45; } to { opacity: 0.9; } }
+@media (prefers-reduced-motion: reduce) { .skeleton-placa { animation: none; } }
