@@ -9,7 +9,7 @@ import { lerCasos, salvarCaso, apagarCaso, exportarCasos, importarCasos } from '
 import { montarRelatorio } from './lib/relatorio.js';
 import { montarResultado, montarVazio, montarErro, montarSalvos, montarCarregando } from './ui.js';
 
-const $ = (id) => document.getElementById(id);
+const $ = (id) => /** @type {HTMLInputElement} */ (document.getElementById(id));
 const params = lerParametros(window.location.search);
 
 function hojeISO() {
@@ -157,9 +157,14 @@ function iniciar() {
   });
 
   $('importar').addEventListener('change', async (evento) => {
-    const arquivo = evento.target.files?.[0];
+    const arquivo = /** @type {HTMLInputElement} */ (evento.target).files?.[0];
     if (!arquivo) return;
     const lista = $('lista-salvos');
+    if (arquivo.size > 200000) {
+      mostrarErroSalvos('Arquivo grande demais para importar (limite de 200 mil caracteres).');
+      /** @type {HTMLInputElement} */ (evento.target).value = '';
+      return;
+    }
     lista.setAttribute('aria-busy', 'true');
     lista.replaceChildren(montarCarregando(document, 'Carregando consultas importadas…'));
     const texto = await arquivo.text();
@@ -174,7 +179,7 @@ function iniciar() {
     for (const caso of r.casos) salvarCaso(window.localStorage, caso);
     renderizarSalvos();
     toast('Consultas importadas para este aparelho.');
-    evento.target.value = '';
+    /** @type {HTMLInputElement} */ (evento.target).value = '';
   });
 
   if (params.exemplo) $('botao-exemplo').click();

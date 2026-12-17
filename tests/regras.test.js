@@ -25,6 +25,21 @@ describe('prorrogação Contran 279/2026', () => {
     expect(avaliar(base, '2026-11-01').status).toBe('prorrogada');
   });
 
+  it('antes do vencimento nao e prorrogada: vigente/vencendo pela data real', () => {
+    expect(avaliar(base, '2026-09-01').status).toBe('vigente');
+    expect(avaliar(base, '2026-10-01').status).toBe('vencendo');
+    expect(avaliar(base, '2026-10-21').status).toBe('prorrogada');
+  });
+
+  it('curso de atualizacao pelo marco civil de 5 anos, nao por 365.25', () => {
+    const venc = { ...base, vencimento: '2021-12-17' };
+    expect(avaliar(venc, '2026-12-17').exames.map((e) => e.id)).not.toContain('curso');
+    expect(avaliar(venc, '2026-12-18').exames.map((e) => e.id)).toContain('curso');
+    const bissexto = { ...base, vencimento: '2020-02-29' };
+    expect(avaliar(bissexto, '2025-02-28').exames.map((e) => e.id)).not.toContain('curso');
+    expect(avaliar(bissexto, '2025-03-01').exames.map((e) => e.id)).toContain('curso');
+  });
+
   it('em 09/01/2027 a tolerância acabou: vencida-gravissima', () => {
     const r = avaliar(base, '2027-01-09');
     expect(r.status).toBe('vencida-gravissima');

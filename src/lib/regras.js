@@ -93,13 +93,18 @@ export function avaliar(entrada, hojeISO) {
 
   const diasParaVencer = diferencaDias(hoje, vencimento);
   const diasParaLimite = diferencaDias(hoje, podeDirigirAte);
-  const anosVencida = Math.max(0, diferencaDias(vencimento, hoje) / 365.25);
+  // Marco de 5 anos por data civil (29/02 vira 28/02 no ano sem bissexto),
+  // nunca aproximacao por 365.25 (auditoria quintupla 17/12).
+  const marcoCurso = new Date(Date.UTC(
+    vencimento.getUTCFullYear() + REGRAS.cursoAtualizacao.anosVencida,
+    vencimento.getUTCMonth(), vencimento.getUTCDate()));
+  if (marcoCurso.getUTCMonth() !== vencimento.getUTCMonth()) marcoCurso.setUTCDate(0);
 
   let status;
   if (suspenso) status = 'suspenso';
   else if (hoje > podeDirigirAte) status = 'vencida-gravissima';
   else if (hoje > vencimentoEfetivo) status = 'tolerancia';
-  else if (naProrrogacao) status = 'prorrogada';
+  else if (naProrrogacao && hoje > vencimento) status = 'prorrogada';
   else if (diasParaVencer <= 30) status = 'vencendo';
   else status = 'vigente';
 
@@ -132,7 +137,7 @@ export function avaliar(entrada, hojeISO) {
       dataFonte: REGRAS.toxicologico.dataFonte,
     });
   }
-  const precisaCurso = anosVencida > REGRAS.cursoAtualizacao.anosVencida;
+  const precisaCurso = hoje > marcoCurso;
   if (precisaCurso) {
     exames.push({
       id: 'curso',

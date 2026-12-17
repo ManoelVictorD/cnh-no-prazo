@@ -22,7 +22,8 @@
     "perf-budget": "node scripts/performance-budget.mjs",
     "gate-visual": "node scripts/gate-visual.mjs",
     "lint": "node --check src/main.js && node --check src/ui.js && node --check src/lib/dados.js && node --check src/lib/regras.js && node --check src/lib/validators.js && node --check src/lib/store.js && node --check src/lib/relatorio.js && node --check scripts/console-check.mjs && node --check scripts/axe-check.mjs && node --check scripts/visual-regression.mjs && node --check scripts/performance-budget.mjs && node --check scripts/gate-visual.mjs && node --check scripts/fuzz.mjs && node --check scripts/zap-check.mjs && node --check scripts/serve.mjs && node --check scripts/check-frescor.mjs && node --check scripts/navegador.mjs && node scripts/sem-innerhtml.mjs",
-    "check:frescor": "node scripts/check-frescor.mjs"
+    "check:frescor": "node scripts/check-frescor.mjs",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@stryker-mutator/core": "^10.1.1",
@@ -33,6 +34,7 @@
     "pixelmatch": "^8.0.0",
     "playwright-core": "^1.66.0",
     "pngjs": "^7.0.0",
+    "typescript": "5.9.3",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
   },

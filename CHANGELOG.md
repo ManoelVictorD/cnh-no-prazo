@@ -1,5 +1,11 @@
 # Changelog
 
+## Fechamento da quíntupla — 2026-12-17
+
+- Status `prorrogada` só depois do vencimento impresso; marco do curso de atualização por data civil de 5 anos.
+- Importação recusa arquivo acima do teto antes de ler; typecheck real (tsc checkJs, inclui a fiação `src/main.js`) no CI.
+- `docs/ESPECIALISTAS.md` ESP-01–21 (A110/F93).
+
 ## 1.0.2 — 2026-12-17
 
 - Correções da auditoria quíntupla (passadas 3/4): parâmetro `?hoje=` removido — a data do veredito jurídico é sempre a real do aparelho (gates visuais fixam a data no navegador de teste); relatório copiável do suspenso não diz mais "pode dirigir até"; service worker com shell exato, network-first e cache v2 (sem shell velho); frescor das regras com workflow agendado diário (`frescor-dados.yml` + `npm run check:frescor`), mesmo sem push.
