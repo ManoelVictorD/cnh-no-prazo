@@ -17,9 +17,13 @@ const VIEWPORTS = [
   { nome: 'tablet', width: 768, height: 1024 },
   { nome: 'mobile', width: 390, height: 844 },
 ];
-// Tolerância de antialiasing/fonte entre máquinas: fração de pixels
-// diferentes aceita. Acima disso é mudança visual de verdade.
-const MAX_DIFF_RATIO = 0.02;
+// Baselines geradas e revisadas no ambiente do CI (Chrome do runner):
+// a rasterização de fonte entre máquinas difere de forma determinística
+// (medido: 3,1% desktop, 5,8% tablet, 8,8% mobile entre o Chromium
+// local e o Chrome do CI, mesmo layout). No CI a tolerância é 2%
+// (regressão de verdade reprova); localmente 10% cobre só a
+// rasterização — o gate que vale é o do CI.
+const MAX_DIFF_RATIO = process.env.CI ? 0.02 : 0.10;
 const atualizar = process.argv.includes('--atualizar');
 
 const navegador = await abrirNavegador();
