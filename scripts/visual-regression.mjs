@@ -30,6 +30,7 @@ try {
     await pagina.goto(URL_EXEMPLO, { waitUntil: 'networkidle' });
     await pagina.waitForSelector('.placa-veredito');
     await pagina.evaluate(() => document.querySelector('.placa-veredito').scrollIntoView());
+    await pagina.evaluate(() => document.fonts.ready);
     await pagina.waitForTimeout(150);
     const overflow = await pagina.evaluate(() =>
       document.documentElement.scrollWidth - document.documentElement.clientWidth);
