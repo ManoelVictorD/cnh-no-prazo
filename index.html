@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" lang="pt-BR" lang="pt-BR">
+<html lang="pt-BR" lang="pt-BR" lang="pt-BR" lang="pt-BR" lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -12,22 +12,23 @@
   console (baseline A39). A proteção contra framing é o frame-buster
   em JS (frame-buster.js), registrado no THREAT-MODEL.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <script src="./frame-buster.js"></script>
 <link rel="stylesheet" href="./src/styles.css">
+<link rel="stylesheet" href="a11y-elevacao.css">
+<meta property="og:title" content="CNH no Prazo">
+<meta property="og:description" content="A prorrogação da CNH acabou em 09/12/2026 e a tolerância vai até 08/01/2027: validade impressa, categoria, idade e atividade remunerada viram veredito de até quando pode dirigir, e">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <style data-elevacao-a11y>
 :focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .skip-link{position:absolute;left:-9999px;top:0;padding:.6rem 1rem;background:#111827;color:#fff;z-index:9999}
 .skip-link:focus{left:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
-<meta property="og:title" content="CNH no Prazo">
-<meta property="og:description" content="A prorrogação da CNH acabou em 09/12/2026 e a tolerância vai até 08/01/2027: validade impressa, categoria, idade e atividade remunerada viram veredito de até quando pode dirigir, e">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
 </head>
 <body>
 <header class="placa-topo">
