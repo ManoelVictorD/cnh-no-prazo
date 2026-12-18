@@ -21,9 +21,11 @@
     "visual-check": "node scripts/visual-regression.mjs",
     "perf-budget": "node scripts/performance-budget.mjs",
     "gate-visual": "node scripts/gate-visual.mjs",
-    "lint": "node --check src/main.js && node --check src/ui.js && node --check src/lib/dados.js && node --check src/lib/regras.js && node --check src/lib/validators.js && node --check src/lib/store.js && node --check src/lib/relatorio.js && node --check scripts/console-check.mjs && node --check scripts/axe-check.mjs && node --check scripts/visual-regression.mjs && node --check scripts/performance-budget.mjs && node --check scripts/gate-visual.mjs && node --check scripts/fuzz.mjs && node --check scripts/zap-check.mjs && node --check scripts/serve.mjs && node --check scripts/check-frescor.mjs && node --check scripts/navegador.mjs && node scripts/sem-innerhtml.mjs",
+    "lint": "node scripts/lint-real.mjs",
     "check:frescor": "node scripts/check-frescor.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "teclado-check": "node scripts/teclado-check.mjs",
+    "format-check": "node scripts/format-check.mjs"
   },
   "devDependencies": {
     "@stryker-mutator/core": "^10.1.1",
