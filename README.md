@@ -6,6 +6,10 @@ O CNH no Prazo responde, em linguagem simples e com a fonte de cada regra: *minh
 
 **Usar agora:** https://manoelvictord.github.io/cnh-no-prazo/
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual/resultado-desktop.png)
+
 ## O que ele faz
 
 Você informa quatro coisas — **validade impressa na CNH, categoria, idade e se exerce atividade remunerada** (mais a UF, para o roteiro) — e recebe:
