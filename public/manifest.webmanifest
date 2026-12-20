@@ -1,1 +1,89 @@
-{"name": "CNH no Prazo", "short_name": "CNH no Prazo", "lang": "pt-BR", "description": "A prorrogação da CNH acabou em 09/12/2026 e a tolerância vai até 08/01/2027: descubra até quando pode dirigir, os exames da renovação, o roteiro do Detran da sua UF e o alerta de taxa falsa. Tudo local, ferramenta educativa.", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait", "background_color": "#26221e", "theme_color": "#0b5d3b", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
+{
+  "name": "CNH no Prazo",
+  "short_name": "CNH no Prazo",
+  "lang": "pt-BR",
+  "description": "A prorrogação da CNH acabou em 09/12/2026 e a tolerância vai até 08/01/2027: descubra até quando pode dirigir, os exames da renovação, o roteiro do Detran da sua UF e o alerta de taxa falsa. Tudo local, ferramenta educativa.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#26221e",
+  "theme_color": "#0b5d3b",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Consultar prazo da CNH",
+      "short_name": "Consultar",
+      "description": "Descobrir até quando pode dirigir e o roteiro de renovação",
+      "url": "./#consultar",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Consultas salvas",
+      "short_name": "Salvos",
+      "description": "Ver consultas guardadas neste aparelho",
+      "url": "./#salvos",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Fontes oficiais",
+      "short_name": "Fontes",
+      "description": "Ver as fontes oficiais da regra",
+      "url": "./#fontes",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/desktop.jpg",
+      "sizes": "1280x800",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Tela principal no computador"
+    },
+    {
+      "src": "screenshots/celular.jpg",
+      "sizes": "390x844",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Tela principal no celular"
+    }
+  ]
+}

@@ -50,7 +50,7 @@ describe('regressão — auditoria quíntupla 17/12/2026 (passadas 3/4)', () => 
     const sw = ler('public/sw.js');
     expect(sw).not.toContain("endsWith(p.replace('./', ''))");
     expect(sw).toContain("rel === p.replace('./', '')");
-    expect(sw).toContain('cnh-no-prazo-v2');
+    expect(sw).toContain('cnh-no-prazo-v3');
     expect(sw).toContain('network-first');
   });
 
