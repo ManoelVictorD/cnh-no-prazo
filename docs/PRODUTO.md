@@ -1,4 +1,4 @@
-# Produto — CNH no Prazo
+# Produto - CNH no Prazo
 
 A prorrogação da CNH acabou em 09/12/2026 e a tolerância vai até 08/01/2027: validade impressa, categoria, idade e atividade remunerada viram veredito de até quando pode dirigir, exames exigidos, roteiro do Detran por UF, faixa de custo e alerta de taxa falsa. PWA offline, tudo local, ferramenta educativa.
 
@@ -74,7 +74,7 @@ funcional e disfuncional for aplicado a amostra real.
 | Roteiro do Detran por UF, passo a passo | Desempenho | Transforma veredito em caminho executável no estado da pessoa |
 | Alerta de taxa falsa junto do roteiro | Atrativa | Protege no momento exato em que o golpe aparece |
 | Faixa de custo estimada item a item | Atrativa | Dá régua para orçar e desconfiar, sem prometer preço oficial |
-| Consultas salvas no aparelho com exportar e importar em JSON | Indiferente para a maioria | Útil para família com várias CNHs, raro para consulta única |
+| Consultas salvas no aparelho com exportar e importar em JSON | Indiferente | Útil para família com várias CNHs, raro para consulta única |
 | Pedir número da CNH ou CPF para consultar | Reversa | O cálculo não precisa de documento; pedir cria risco e desconfiança sem ganho |
 | Link de pagamento de guia dentro do app | Reversa | Imita o golpe da taxa falsa e mistura ferramenta educativa com cobrança |
 
