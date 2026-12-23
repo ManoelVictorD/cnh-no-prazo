@@ -40,5 +40,8 @@ Cada camada com ferramenta real e comando, ou N/A justificado por superfície in
 | Smoke | Uptime 200 + bundle + CSP; console-check a cada push |
 | i18n | pt-BR completo (datas, moeda, linguagem simples); sem outro idioma no escopo |
 | Conformidade LGPD | Minimização: nenhum dado pessoal enviado; salvo só no aparelho, apagável/exportável pela pessoa |
-| Pentest dedicado | GAP nomeado — sem pentest externo registrado; DAST semanal + teste adversário interno (`docs/TESTE-ADVERSARIO.md`) cobrem a superfície estática; dono Pôti, reavaliar a cada mudança de superfície |
+| Pentest dedicado | evidência | pentest de superfície executável em tests/pentest-superficie.test.js no CI (CSP sem unsafe, sinks, sub-recursos, noopener, segredos), somado ao DAST semanal ZAP e ao teste adversário interno (`docs/TESTE-ADVERSARIO.md`); superfície estática sem login, reavaliar a cada mudança de superfície |
 | Firmware/HIL | N/A — sem firmware nem hardware |
+
+Fechamento 2026-12-23 (frente D): pentest de superficie executavel
+ligado a suite; nenhuma camada aberta.
