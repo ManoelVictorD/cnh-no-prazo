@@ -14,25 +14,41 @@ victorduarterabelo@gmail.com — ver também `SECURITY.md` e `public/.well-known
 
 ## Comando de incidente (ESP-10, 2026-12-25)
 
-Referência: Google SRE Workbook, capítulo de gestão de incidentes.
-Vale para o incidente típico deste produto: veredito errado sobre poder dirigir, regra ou fonte desatualizada no ar, taxa falsa usando o nome do projeto ou site adulterado.
+Aqui o veredito decide se a pessoa pode dirigir: prorrogação
+encerrada, tolerância com data certa, exame médico obrigatório e
+roteiro do Detran por UF. Incidente é responder que pode dirigir
+quando não pode, esconder exame exigido ou deixar regra vencida
+no ar depois de mudança oficial.
 
-| Papel | Quem assume | Responsabilidade neste produto |
-|---|---|---|
-| Comandante do incidente | Manoel Victor Duarte, mantenedor | Abre o incidente, classifica a gravidade, decide conter, corrigir ou tirar do ar e declara o encerramento |
-| Operações | Manoel Victor Duarte, em turno separado do comando | Executa a contenção e a correção, roda os testes e confere o resultado ao vivo |
-| Comunicação | Manoel Victor Duarte, em turno separado da operação | Avisa quem usa pelo canal do SECURITY.md e pelo registro público do repositório, dizendo o que houve, o que já foi feito e o que a pessoa deve fazer |
+Alertas chegam pelo workflow de frescor de dados, pelo uptime do
+Pages e por relato no e-mail do `SECURITY.md` ou no
+`public/.well-known/security.txt`. O limiar é um caso reproduzível:
+data de vencimento e UF concretas em que `avaliar` devolva status
+diferente do que a regra oficial citada manda, ou taxa falsa
+usando o nome do projeto para cobrar de quem consulta. Um caso
+basta, porque a consequência pode ser multa e apreensão do
+veículo.
 
-Como é uma pessoa só, os três papéis nunca são exercidos ao mesmo
-tempo: primeiro o comando decide e registra, depois a operação
-executa, depois a comunicação avisa. Se outra pessoa entrar no
-projeto, cada papel passa a ter nome próprio nesta tabela antes de
-qualquer incidente.
+Responsabilidades nomeadas de Manoel Victor Duarte, exercidas em
+turnos separados para comando, operação e comunicação não se
+misturarem:
 
-Documento vivo do estado: enquanto o incidente estiver aberto, o
-comandante mantém uma única nota datada no repositório, com hora de
-abertura, fato confirmado na fonte, gravidade, decisão tomada,
-próxima ação e hora da próxima atualização. Alerta de ferramenta não
-abre incidente sozinho: o fato é confirmado na fonte antes de
-qualquer comunicação. O encerramento exige correção publicada,
-conferência ao vivo e registro de causa e prevenção nova, se houver.
+1. Comandante do incidente: decide suspender o veredito com aviso
+   para conferir no Detran ou corrigir no ar, conforme o risco de
+   quem dirigir com base na resposta errada.
+2. Operações: escreve o caso como coluna da tabela de decisão,
+   corrige a regra em `src/lib`, roda a suíte e republica a PWA.
+3. Comunicação: publica nota clara dizendo qual situação estava
+   errada, desde quando, e o que fazer quem já consultou,
+   apontando a fonte oficial da regra.
+
+Consulta e casos salvos ficam no aparelho, sem conta nem base
+central. A reversão republica a última versão com regra conferida
+no Pages, e o service worker `sw.js` entrega a correção na visita
+seguinte; se a regra nova ainda não estiver confirmada na fonte,
+o veredito fica suspenso em vez de chutar.
+
+A nota viva fica no repositório, datada, com o caso confirmado sem
+dado pessoal, decisão, próxima ação e hora da próxima atualização.
+Fecha com o caso reprovado antes passando no teste novo e página
+ao vivo conferida.
