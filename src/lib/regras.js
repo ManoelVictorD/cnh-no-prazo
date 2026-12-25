@@ -57,7 +57,7 @@ export function validarEntrada(entrada) {
   const vencimento = parseDataISO(entrada?.vencimento);
   if (!vencimento) erros.push('Informe a data de validade impressa na CNH (dia/mês/ano).');
   else if (vencimento.getUTCFullYear() < 1990 || vencimento.getUTCFullYear() > 2045) {
-    erros.push('A data de validade parece fora do intervalo plausível — confira o documento.');
+    erros.push('A data de validade parece fora do intervalo plausível, confira o documento.');
   }
   if (!CATEGORIAS.includes(entrada?.categoria)) erros.push('Escolha a categoria da CNH.');
   const idade = Number(entrada?.idade);
@@ -180,9 +180,9 @@ function montarRoteiro({ entrada, nomeUf, status, bomCondutor, exames, precisaCu
   if (status === 'suspenso') {
     passos.push('Com o direito de dirigir suspenso ou cassado, a prorrogação não vale e renovar não libera dirigir: resolva primeiro a suspensão/cassação no Detran e só depois renove.');
   }
-  passos.push(`Abra o site oficial do Detran de ${nomeUf} (${entrada.uf}) — digite o endereço você mesmo ou chegue pelo portal gov.br, nunca por link de mensagem. Procure "Renovação de CNH" e inicie o processo na UF da sua habilitação.`);
+  passos.push(`Abra o site oficial do Detran de ${nomeUf} (${entrada.uf}), digite o endereço você mesmo ou chegue pelo portal gov.br, nunca por link de mensagem. Procure "Renovação de CNH" e inicie o processo na UF da sua habilitação.`);
   if (bomCondutor) {
-    passos.push('Como Bom Condutor (RNPC), confira no aplicativo CNH do Brasil ou no Portal de Serviços da Senatran se a renovação simplificada aparece para você — ela dispensa etapas, mas NÃO dispensa o exame médico.');
+    passos.push('Como Bom Condutor (RNPC), confira no aplicativo CNH do Brasil ou no Portal de Serviços da Senatran se a renovação simplificada aparece para você, ela dispensa etapas, mas NÃO dispensa o exame médico.');
   }
   for (const exame of exames) {
     if (exame.id === 'curso') continue;
@@ -203,7 +203,7 @@ function montarAlertas({ status, bomCondutor, idade }) {
     'Despachante não é obrigatório: você pode fazer todo o processo direto no Detran. Se contratar um, confira o registro e nunca entregue sua senha gov.br.',
   ];
   if (status === 'vencida-gravissima') {
-    alertas.unshift(`Não dirija: vencida há mais de 30 dias, a infração é gravíssima — multa de R$ 293,47, 7 pontos e retenção do veículo até apresentar condutor habilitado (${REGRAS.infracao.fonte}).`);
+    alertas.unshift(`Não dirija: vencida há mais de 30 dias, a infração é gravíssima, multa de R$ 293,47, 7 pontos e retenção do veículo até apresentar condutor habilitado (${REGRAS.infracao.fonte}).`);
   }
   if (bomCondutor && idade >= 70) {
     alertas.push('A renovação automática do Bom Condutor tem restrições (por exemplo, idade e validade reduzida por recomendação médica): confirme sua elegibilidade no aplicativo CNH do Brasil antes de contar com ela.');

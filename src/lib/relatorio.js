@@ -12,7 +12,7 @@ export function moeda(valor) {
 export function montarRelatorio(entrada, resultado) {
   if (!resultado?.ok) return '';
   const linhas = [
-    'CNH NO PRAZO — resumo da consulta',
+    'CNH NO PRAZO, resumo da consulta',
     `Situação: ${ROTULOS_STATUS[resultado.status]}`,
     `Validade impressa: ${formatarData(resultado.vencimento)} (categoria ${entrada.categoria}, ${entrada.uf})`,
   ];
@@ -26,7 +26,7 @@ export function montarRelatorio(entrada, resultado) {
     ? 'Você NÃO pode dirigir agora: com o direito suspenso ou cassado, nem a prorrogação nem a tolerância liberam dirigir. Resolva a suspensão/cassação primeiro.'
     : resultado.diasParaLimite >= 0
       ? `Pode dirigir até: ${formatarData(resultado.podeDirigirAte)} (faltam ${resultado.diasParaLimite} dia(s)).`
-      : `O limite para dirigir passou em ${formatarData(resultado.podeDirigirAte)} (limite passou há ${-resultado.diasParaLimite} dia(s)) — dirigir agora é infração gravíssima.`;
+      : `O limite para dirigir passou em ${formatarData(resultado.podeDirigirAte)} (limite passou há ${-resultado.diasParaLimite} dia(s)), dirigir agora é infração gravíssima.`;
   linhas.push(
     linhaLimite,
     `Validade provável da nova CNH: até ${resultado.validadeNovaAnos} anos pela sua idade (o médico pode reduzir).`,

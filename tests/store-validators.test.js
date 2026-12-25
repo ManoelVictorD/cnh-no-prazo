@@ -90,7 +90,7 @@ describe('relatório — texto exato (mutantes de string)', () => {
   it('linhas principais conferem palavra por palavra', () => {
     const resultado = avaliar(entrada, '2026-12-17');
     const texto = montarRelatorio(entrada, resultado);
-    expect(texto).toContain('CNH NO PRAZO — resumo da consulta');
+    expect(texto).toContain('CNH NO PRAZO, resumo da consulta');
     expect(texto).toContain('Situação: Na tolerância de 30 dias');
     expect(texto).toContain('Validade impressa: 20/10/2026 (categoria D, MG)');
     expect(texto).toContain('Prorrogação Contran 279/2026: vencimento efetivo 09/12/2026.');

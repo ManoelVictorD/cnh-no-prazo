@@ -82,7 +82,7 @@ function consultar(entrada) {
         await navigator.clipboard.writeText(montarRelatorio(entrada, resultado));
         toast('Resumo copiado.');
       } catch {
-        toast('Não consegui copiar automaticamente — use Imprimir / PDF.');
+        toast('Não consegui copiar automaticamente, use Imprimir / PDF.');
       }
     },
     onImprimir: () => window.print(),

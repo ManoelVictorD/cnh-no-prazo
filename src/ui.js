@@ -82,7 +82,7 @@ export function montarResultado(doc, entrada, resultado, callbacks = {}) {
   total.append(el(doc, 'span', null, 'Total estimado'), el(doc, 'strong', null, `${moeda(resultado.custoMin)} a ${moeda(resultado.custoMax)}`));
   tabela.append(total);
   raiz.append(tabela);
-  raiz.append(el(doc, 'p', 'ajuda', `Faixas estimadas para orçar e desconfiar de cobrança fora do padrão — o valor que vale é o da guia oficial do Detran-${entrada.uf}.`));
+  raiz.append(el(doc, 'p', 'ajuda', `Faixas estimadas para orçar e desconfiar de cobrança fora do padrão, o valor que vale é o da guia oficial do Detran-${entrada.uf}.`));
 
   raiz.append(el(doc, 'h3', 'subtitulo', `Roteiro no Detran-${entrada.uf}`));
   const roteiro = el(doc, 'ol', 'roteiro');
@@ -126,7 +126,7 @@ export function montarVazio(doc) {
   const caixa = el(doc, 'div', 'estado-vazio');
   caixa.dataset.estado = 'vazio';
   caixa.append(
-    el(doc, 'p', null, 'Nenhuma consulta ainda. Preencha a validade impressa, a categoria, a idade e a UF — o veredito aparece aqui, com exames, custo e roteiro.'),
+    el(doc, 'p', null, 'Nenhuma consulta ainda. Preencha a validade impressa, a categoria, a idade e a UF, o veredito aparece aqui, com exames, custo e roteiro.'),
   );
   return caixa;
 }
@@ -151,7 +151,7 @@ export function montarSalvos(doc, casos, callbacks = {}) {
   const lista = el(doc, 'ul', 'salvos');
   for (const caso of casos) {
     const item = el(doc, 'li', 'salvo');
-    const texto = el(doc, 'span', 'salvo-texto', `${caso.rotulo} — categoria ${caso.entrada.categoria}, validade ${caso.entrada.vencimento.split('-').reverse().join('/')}, ${caso.entrada.uf}`);
+    const texto = el(doc, 'span', 'salvo-texto', `${caso.rotulo}, categoria ${caso.entrada.categoria}, validade ${caso.entrada.vencimento.split('-').reverse().join('/')}, ${caso.entrada.uf}`);
     const btnAbrir = el(doc, 'button', 'botao-secundario', 'Abrir');
     btnAbrir.type = 'button';
     btnAbrir.addEventListener('click', () => callbacks.onAbrir?.(caso));

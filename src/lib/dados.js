@@ -25,29 +25,29 @@ export const REGRAS = {
   infracao: {
     multa: 293.47,
     pontos: 7,
-    fonte: 'CTB, art. 162, V — dirigir com a CNH vencida há mais de 30 dias',
+    fonte: 'CTB, art. 162, V, dirigir com a CNH vencida há mais de 30 dias',
     dataFonte: '2026-12-15',
   },
   exameMedico: {
-    fonte: 'Lei nº 15.428/2026 — exame de aptidão física e mental obrigatório mesmo na renovação simplificada do Bom Condutor (RNPC)',
+    fonte: 'Lei nº 15.428/2026, exame de aptidão física e mental obrigatório mesmo na renovação simplificada do Bom Condutor (RNPC)',
     dataFonte: '2026-12-09',
   },
   psicologica: {
-    fonte: 'CTB, art. 147, § 3º — avaliação psicológica para atividade remunerada ao veículo',
+    fonte: 'CTB, art. 147, § 3º, avaliação psicológica para atividade remunerada ao veículo',
     dataFonte: '2026-12-15',
   },
   toxicologico: {
     categorias: ['C', 'D', 'E'],
-    fonte: 'CTB, art. 148-A — exame toxicológico para categorias C, D e E',
+    fonte: 'CTB, art. 148-A, exame toxicológico para categorias C, D e E',
     dataFonte: '2026-12-09',
   },
   validadePorIdade: {
-    fonte: 'CTB, art. 147, § 2º (Lei nº 14.071/2020) — periodicidade do exame por idade; o médico pode reduzir',
+    fonte: 'CTB, art. 147, § 2º (Lei nº 14.071/2020), periodicidade do exame por idade; o médico pode reduzir',
     dataFonte: '2026-12-15',
   },
   cursoAtualizacao: {
     anosVencida: 5,
-    fonte: 'Resolução Contran nº 789/2020 e prática dos Detrans — CNH vencida há mais de 5 anos exige curso de atualização ou prova teórica',
+    fonte: 'Resolução Contran nº 789/2020 e prática dos Detrans, CNH vencida há mais de 5 anos exige curso de atualização ou prova teórica',
     dataFonte: '2026-12-15',
   },
 };
