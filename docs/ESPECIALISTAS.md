@@ -47,3 +47,44 @@ de arquivo; URL nunca acessada.
 - release.yml: removido o fallback com sobrescrita de artefato
   publicado; release existente faz o workflow falhar.
 - ESP-17: gate Knip 6.57.0 no CI (npm run knip apos npm ci), knip.json com entry de scripts, testes, public e service worker; baseline 2026-12-22 sem arquivo, export ou dependencia morta; excecao nomeada: tests/carga.k6.js fora do Knip porque importa modulo do runtime k6, nao do npm.
+
+## Passada ESP-08 a ESP-14 de 2026-12-25 (baseline A175)
+
+HEAD base conferido ao vivo antes da aplicação:
+`2f99baa1583307490cef6c5e873920edff4b592d`. Produto: veredito local sobre validade da CNH, exames, custo e roteiro do Detran. N/A só por superfície
+inexistente nomeada na própria linha; nenhum repositório pulado.
+
+| Disciplina | Veredito | Decisão e evidência |
+|---|---|---|
+| ESP-08 | N/A | sem aplicativo desktop e sem shell.openExternal; é PWA web instalável |
+| ESP-09 | N/A | sem firmware, dispositivo ou produto IoT |
+| ESP-10 | PASSA | seção de comando de incidente acrescentada em docs/INCIDENT-RESPONSE.md |
+| ESP-11 | PASSA | serve local ganhou hostPermitido, originPermitida e confinamento de caminho nesta passada, provados por teste com Host externo recusado; produção é estática no Pages, sem host virtual, link absoluto gerado ou redefinição de senha |
+| ESP-12 | PASSA | linha de base por ajuste registrada nesta seção e conferida contra index.html, src/lib e scripts/serve.mjs |
+| ESP-13 | PASSA | PRIVACY.md ganhou direitos do art. 18, canal, gratuidade e registro; consulta e casos salvos ficam no aparelho |
+| ESP-14 | PASSA | tests/tabela-decisao-esp14.test.js executa 8/8 colunas viáveis de avaliar |
+
+Referências: ESP-08 Electron, abertura externa validada só para
+protocolo e destino nomeados. ESP-09 ETSI EN 303 645, item 5.2,
+política pública de divulgação de vulnerabilidade de IoT. ESP-10
+Google SRE Workbook, comando de incidente com papéis nomeados.
+ESP-11 OWASP WSTG-INPV-17, injeção no cabeçalho Host. ESP-12 NIST
+SSDF PW.9, configuração segura por padrão. ESP-13 LGPD art. 18,
+direitos do titular sem custo. ESP-14 ISTQB, item 4.2.3, tabela de
+decisão com cobertura medida pelas colunas viáveis.
+
+### Linha de base de configuração segura por padrão (ESP-12)
+
+Conferida contra o código neste HEAD. Ajuste que sair desta linha
+exige atualizar esta tabela na mesma passada.
+
+| Ajuste | Valor padrão neste produto | Por que é o padrão seguro |
+|---|---|---|
+| Rede e embutimento | CSP em index.html com script-src 'self', connect-src 'self', base-uri 'self' e form-action 'self' | script e rede só do próprio site, sem destino externo |
+| Consulta salva | no máximo 20 casos no armazenamento local, com validação na leitura | histórico adulterado ou gigante não quebra a abertura |
+| Entrada da consulta | validarEntrada exige data plausível de 1990 a 2045, categoria conhecida, idade de 18 a 110 e UF conhecida | fora disso o veredito não é emitido |
+| Servidor local de conferência | scripts/serve.mjs passou nesta passada a aceitar só Host e Origin de loopback na porta do servidor e a confinar o caminho servido | site externo não lê a build local por DNS rebinding nem alcança arquivo fora da pasta servida |
+
+### Tabela de decisão (ESP-14)
+
+avaliar em src/lib/regras.js: condições direito suspenso, vencimento dentro da prorrogação, hoje depois do limite para dirigir, atividade remunerada, categoria C, D ou E e vencida há mais de 5 anos. Colunas viáveis exercidas: 8 de 8 (vigente, vencendo, prorrogada, tolerância, vencida gravíssima, suspenso mesmo dentro da prorrogação, exames completos com remunerada e categoria C, e curso de atualização por vencida há mais de 5 anos). Cobertura medida: 8/8 colunas executadas em tests/tabela-decisao-esp14.test.js, que também prova a trava de Host do serve local.
