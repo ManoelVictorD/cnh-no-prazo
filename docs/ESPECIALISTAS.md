@@ -88,3 +88,4 @@ exige atualizar esta tabela na mesma passada.
 ### Tabela de decisão (ESP-14)
 
 avaliar em src/lib/regras.js: condições direito suspenso, vencimento dentro da prorrogação, hoje depois do limite para dirigir, atividade remunerada, categoria C, D ou E e vencida há mais de 5 anos. Colunas viáveis exercidas: 8 de 8 (vigente, vencendo, prorrogada, tolerância, vencida gravíssima, suspenso mesmo dentro da prorrogação, exames completos com remunerada e categoria C, e curso de atualização por vencida há mais de 5 anos). Cobertura medida: 8/8 colunas executadas em tests/tabela-decisao-esp14.test.js, que também prova a trava de Host do serve local.
+- Correção da varredura semanal de 28/12/2026 (frente B): clichê de padrão de IA retirado do rodapé da página, trocado por texto do domínio do prazo da habilitação; detector de sinais de padrão de IA rerodado onde aplicável, design e conteúdo aprovado preservados.
