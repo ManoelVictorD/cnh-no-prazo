@@ -89,3 +89,12 @@ exige atualizar esta tabela na mesma passada.
 
 avaliar em src/lib/regras.js: condições direito suspenso, vencimento dentro da prorrogação, hoje depois do limite para dirigir, atividade remunerada, categoria C, D ou E e vencida há mais de 5 anos. Colunas viáveis exercidas: 8 de 8 (vigente, vencendo, prorrogada, tolerância, vencida gravíssima, suspenso mesmo dentro da prorrogação, exames completos com remunerada e categoria C, e curso de atualização por vencida há mais de 5 anos). Cobertura medida: 8/8 colunas executadas em tests/tabela-decisao-esp14.test.js, que também prova a trava de Host do serve local.
 - Correção da varredura semanal de 28/12/2026 (frente B): clichê de padrão de IA retirado do rodapé da página, trocado por texto do domínio do prazo da habilitação; detector de sinais de padrão de IA rerodado onde aplicável, design e conteúdo aprovado preservados.
+
+## ESP-15 a ESP-21 (2026-12-28)
+
+Matriz conferida no código e aplicada nesta passada. ESP-15 N/A:
+nenhuma imagem de conteúdo na página; os raster são ícones do manifesto e capturas de instalação, sem candidato de srcset. ESP-16 PASSA: página única de consulta, título descritivo já presente no index.html, sem vista separada para nomear. ESP-17 PASSA:
+registro do service worker ganhou justificativa no lugar e o arquivo ilegível do check-links passou a declarar por que é pulado; os demais blocos já traziam motivo escrito. ESP-18 PASSA: .env.example novo com APP_URL, CHROMIUM_EXECUTABLE e CI, e o .gitignore passou a proteger .env sem engolir o exemplo. ESP-19 PASSA: No ci.yml, o job de revisão de dependência só roda em pull request e reprova severidade alta, com a ação fixada por SHA completo. ESP-20 PASSA: O docs/SLO.md ganhou o critério de chamar uma pessoa, exigindo urgência, ação possível e impacto visível juntos. ESP-21 N/A:
+regra determinística de prazo de habilitação, sem treino nem serviço de modelo.
+
+Placar da passada: imagem responsiva N/A, título PASSA, exceção PASSA, ambiente PASSA, revisão no PR PASSA, alerta PASSA, modelo N/A.
